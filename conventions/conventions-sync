@@ -34,7 +34,14 @@ FILES="WRITING.md WORKING.md REPOSITORIES.md PINS.md WRITER.md TRANSLATOR.md GLO
 # before a person reading the file noticed. Holding it here rather than checking it is the choice
 # the identical copy in every member argues for — there is nothing for a member to own in a file
 # that only says which shared rules to read.
-ROOT_FILES=".markdownlint-cli2.jsonc CLAUDE.md"
+#
+# SECURITY.md says how to report a vulnerability in private. GitHub reads a repository's policy
+# from that name and shows it on the Security tab, which is where a finder looks first, and a
+# repository without one leaves them a public issue to write in. It is held here rather than
+# left to each member because the family has three owners and one person answering: a text kept
+# three times drifts, and a text held to the release cannot. It names "this repository" and no
+# owner, so the same bytes read true wherever they land.
+ROOT_FILES=".markdownlint-cli2.jsonc CLAUDE.md SECURITY.md"
 
 # Files a member owns, written here only where it has none. VS Code reads one settings file and
 # one recommendation file per repository and merges nothing, so a member with its own language

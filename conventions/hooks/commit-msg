@@ -27,16 +27,21 @@ fi
 # interpret-trailers and the checker find this repository from the working directory alone.
 unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 tooling=$(sed -n 's/.*"tooling" *: *"\([^"]*\)".*/\1/p' "$instance/.companygraph/manifest.json" | head -1)
+case $1 in /*) message=$1 ;; *) message=$top/$1 ;; esac
 # The checker's refusals go to stderr, and a passing check has nothing to say, so its stdout is
 # kept and shown only when the check did not pass.
 out=$(
   if [ -n "${COMPANYGRAPH_CLI:-}" ]; then
-    node "$COMPANYGRAPH_CLI" commits "$instance" --message "$1"
+    node "$COMPANYGRAPH_CLI" commits "$instance" --message "$message"
   elif command -v npx > /dev/null 2>&1 && [ -n "$tooling" ]; then
     # Not --prefer-offline: npm would trust a cached package document older than the release
     # named here and answer that the release does not exist; without it, npm asks the registry
-    # whether its copy is current.
-    npx --yes --package "@companygraph/meta-model@$tooling" companygraph commits "$instance" --message "$1"
+    # whether its copy is current. npx starts outside this repository, because inside meta-model
+    # at the release named here npm takes the checkout for the package and finds no command; the
+    # checker then runs back in this repository, since it reads git from where it runs.
+    # shellcheck disable=SC2016 # the shell npx starts expands them, after its cd
+    cd "${TMPDIR:-/tmp}" && CG_TOP=$top CG_INSTANCE=$instance CG_MESSAGE=$message \
+      npx --yes --package "@companygraph/meta-model@$tooling" -c 'cd "$CG_TOP" && companygraph commits "$CG_INSTANCE" --message "$CG_MESSAGE"'
   else
     false
   fi
