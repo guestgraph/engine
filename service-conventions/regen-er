@@ -17,7 +17,7 @@
 set -eu
 
 MERMERD_VERSION="0.13.0"
-PG_IMAGE="postgres:18"
+PG_IMAGE="postgres:19"
 PG_PORT="${PG_PORT:-55432}"
 OUT_FILE="docs/er-schema.mmd"
 mkdir -p "$(dirname "$OUT_FILE")"
