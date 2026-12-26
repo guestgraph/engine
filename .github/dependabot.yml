@@ -4,9 +4,9 @@
 # a bump written into the copy makes it differ from its release and the service-conventions job
 # refuses it. Everything the parent pins is therefore ignored here and bumped in the shared
 # repository, where `sh tests/run` holds this list to what the parent actually pins. The same
-# holds for the other vendored files Dependabot reads: the Maven wrapper, whose version is the
-# runtime module's, and the actions the vendored workflow verify.yml uses. Everything a service
-# declares for itself stays watched.
+# holds for the other vendored files Dependabot reads: the Maven wrapper, whose version and
+# whose Maven are the runtime module's, and the actions the vendored workflow verify.yml uses.
+# Everything a service declares for itself stays watched.
 version: 2
 updates:
   - package-ecosystem: "maven"
@@ -28,6 +28,7 @@ updates:
       - dependency-name: "com.google.googlejavaformat:google-java-format"
       - dependency-name: "org.codehaus.mojo:exec-maven-plugin"
       - dependency-name: "org.apache.maven:apache-maven"
+      - dependency-name: "org.apache.maven.wrapper:maven-wrapper"
 
   - package-ecosystem: "github-actions"
     directory: "/"

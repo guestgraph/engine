@@ -24,7 +24,7 @@ import tools.jackson.databind.ObjectMapper;
     properties = "spring.docker.compose.enabled=false")
 public abstract class PostgresIntegrationTest {
 
-  static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:18");
+  static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:19");
 
   static {
     POSTGRES.start();
